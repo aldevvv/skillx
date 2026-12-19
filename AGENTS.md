@@ -7,11 +7,13 @@ Anthropic Claude Code, and Hermes Agent. Consult the
 
 ## Governing sources
 
-Follow higher-priority instructions and the approved task scope. Read the
-[project policy](project-policy.json), [roadmap](docs/roadmap.md), and
-[development phases](docs/development-phases.md) before changing capabilities.
-Foundation Hardening is active. Production skills require the separate phase
-authorization and activation workflow. Keep test fixtures in their existing scope.
+Follow higher-priority instructions and the approved task scope. Before work,
+read [project-policy.json](project-policy.json) for the active phase, enabled
+capabilities, release eligibility, required quality gates, and any pending
+phase authorization. Use the [roadmap](docs/roadmap.md) for progress and the
+[development lifecycle](docs/development-phases.md) for phase requirements
+and transitions. Apply the active phase's permissions. Keep test fixtures
+in their existing scope.
 
 Use [architecture](docs/architecture.md) and the implementation for behavioral
 contracts, [engineering standards](docs/engineering-standards.md) for quality
@@ -63,6 +65,11 @@ for external deployments and releases.
 Branch from protected `main`, use a focused PR and concise Conventional Commits,
 and preserve the configured Git identity. Do not force-push, bypass protection,
 impersonate contributors, or add attribution trailers without explicit instruction.
+
+Identify [trust-boundary changes](GOVERNANCE.md#trust-boundary-changes) before
+editing and confirm the classification before delivery. Explain the security
+impact and report the PR and actual checks. Leave the PR open until the
+maintainer explicitly approves merging the reviewed revision.
 
 For substantial changes, report scope, changed files, verification results,
 compatibility and security impact, commit and PR references, limitations, and
