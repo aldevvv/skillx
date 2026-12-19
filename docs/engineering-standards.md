@@ -12,8 +12,8 @@ defines the active phase and its capabilities.
 - Prefer sustainable simplicity. Use the abstraction, tests, controls, and
   extension points the task needs. Judge complexity by the behavior and risks
   it addresses. Line count alone gives little evidence about maintainability.
-- Prefer an actively maintained, secure, stable release that fits the actual
-  environment. Check support, relevant advisories, maintenance maturity,
+- Prefer the latest appropriate secure, stable release supported in the actual
+  environment. Check active maintenance, relevant advisories, ecosystem maturity,
   compatibility, breaking changes, supply-chain risks, and the upgrade path.
   Keep an established choice when the evidence offers no reason to change it.
 - For current technical behavior, start with official documentation, then
