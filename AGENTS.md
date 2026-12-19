@@ -1,8 +1,58 @@
-# Skillx repository instructions
+# Skillx engineering contract
 
-Use English for source, documentation, templates, automation, and commits.
-Author publishable skills in `skills/` and keep fixtures in `tests/fixtures/`.
-Keep the persistent routing contract in `routing/contract.md`. Update the
-compatibility guide when changing an adapter or recording a runtime result.
-Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`
-before submitting changes. Exercise installation in a disposable Git project.
+Skillx advances the Universal Agentic Modern Era through portable capabilities
+for everyday and professional agent work. Target environments are OpenAI Codex,
+Anthropic Claude Code, and Hermes Agent. Consult the
+[compatibility record](docs/compatibility.md) before making support claims.
+
+## Governing sources
+
+Follow higher-priority instructions and the approved task scope. Read the
+[project policy](project-policy.json), [roadmap](docs/roadmap.md), and
+[development phases](docs/development-phases.md) before changing capabilities.
+Foundation Hardening is active. Production skills require the separate phase
+authorization and activation workflow. Keep test fixtures in their existing scope.
+
+Use [architecture](docs/architecture.md) and the implementation for behavioral
+contracts, [engineering standards](docs/engineering-standards.md) for quality
+and verification, [governance](GOVERNANCE.md) for decisions,
+[contributing](CONTRIBUTING.md) for PRs, and [versioning](docs/versioning.md) and
+[release management](docs/releases.md) for delivery. This file guides work on the
+repository. The [routing contract](routing/contract.md) is installed into
+consumer projects.
+
+## Work and verify
+
+Inspect the worktree, base branch, and relevant code. Establish the actual
+requirements and affected interfaces before editing. Prefer small changes with
+clear interfaces and few dependencies. Preserve documented compatibility, use
+portable native agent behavior, and add focused regression tests for behavior
+changes. Keep state and error handling predictable, including through retries
+and partial failure. Apply the checks appropriate to the patch.
+
+```sh
+python -m pip check
+python scripts/validate.py --base origin/main
+python -m unittest discover -s tests -v
+```
+
+Use Python 3.12 with the pinned dependencies and a freshly fetched base.
+Distinguish static validation, automated behavior tests, native-agent runtime
+checks, and manual review. Verify affected behavior, update its documentation
+and changelog when relevant, and report CI failures accurately. Routine edits
+need only the relevant checks and a brief handoff.
+
+## Change safety and delivery
+
+Keep credentials and private data out of commits and logs. Protect unrelated
+files and global agent settings. Evaluate new dependencies and permissions.
+Respect the authorized repository and change scope, including separate approval
+for external deployments and releases.
+
+Branch from protected `main`, use a focused PR and concise Conventional Commits,
+and preserve the configured Git identity. Do not force-push, bypass protection,
+impersonate contributors, or add attribution trailers without explicit instruction.
+
+For substantial changes, report scope, changed files, verification results,
+compatibility and security impact, commit and PR references, limitations, and
+blockers. Claim runtime compatibility or a passing check only when observed.

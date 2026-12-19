@@ -1,5 +1,9 @@
 # Authoring skills
 
+Consult the [active policy](../project-policy.json) and [development
+lifecycle](development-phases.md) before implementing a production skill.
+This guide describes the criteria that apply when the catalog phase is authorized.
+
 Start with one repeatable job. Identify suitable requests, similar requests that
 should stay outside the skill, and a concrete outcome that can be verified.
 Describe those cases in a skill proposal before investing in extensive scripts

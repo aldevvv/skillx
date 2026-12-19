@@ -45,13 +45,17 @@ The runtime checks used isolated projects and made no model requests. See the
 
 ## Contribute
 
-[Skills](skills/README.md) are the canonical catalog. [Routing](routing/contract.md)
-contains the persistent instruction. [Scripts](scripts/) and [tests](tests/)
-cover validation and the project installer. See the [architecture](docs/architecture.md),
-[authoring guide](docs/contributing-skills.md), and [roadmap](docs/roadmap.md).
+Skillx is in Foundation Hardening. The [roadmap](docs/roadmap.md) tracks
+milestones, and the [project policy](project-policy.json) defines the current
+gates. The [architecture](docs/architecture.md) describes the installer, the
+[catalog](skills/README.md), and the [routing contract](routing/contract.md)
+installed into consumer projects. [AGENTS.md](AGENTS.md) guides work on this
+repository.
 
-Read [Contributing](CONTRIBUTING.md) for validation and PR expectations. Review
-skills and bundled scripts before trusting them in an agent. Report sensitive
-findings through the private channel in the [security policy](SECURITY.md).
+See [Contributing](CONTRIBUTING.md) and the [engineering standards](docs/engineering-standards.md)
+for validation and PR expectations, and [versioning](docs/versioning.md) and
+[release management](docs/releases.md) for delivery. Review skills and bundled
+scripts before trusting them in an agent. Report sensitive findings through the
+private channel in the [security policy](SECURITY.md).
 
 Skillx is available under the [MIT License](LICENSE).

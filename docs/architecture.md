@@ -19,6 +19,10 @@ agent. General project conventions belong in the project's regular instruction
 files. Workflows belong in individual skills. Adapter details stay in
 [the installer](../scripts/skillx.py).
 
+[AGENTS.md](../AGENTS.md) governs engineering work on this repository. The
+installer reads the consumer contract from `routing/contract.md` and writes it
+to the selected native instruction file in the target project.
+
 The installer copies packages to each native folder and inserts a delimited
 routing block in the selected project instruction file. Codex and Hermes share
 one routing block when they use the same project. The installer uses a local
