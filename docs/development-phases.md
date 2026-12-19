@@ -21,7 +21,9 @@ tests. The initial CI run and active ruleset satisfy the delivery criteria.
 Establish development governance, versioning, release procedures, and a mandatory
 quality gate. Depends on Repository Bootstrap. Exit requires the documented
 policies to be merged through protected `main`, passing mandatory checks, and
-positive and negative evidence for the enforcement rules. Preserve the installer
+positive and negative evidence for the enforcement rules. The phase includes
+[writing standards](writing-standards.md) and a repository-wide
+[workflow security review and gate](workflow-security.md). Preserve the installer
 and routing regressions and the empty published catalog. Contributors and coding
 agents must not develop production skills during foundation work without explicit
 maintainer authorization. Catalog changes still require Capability Development

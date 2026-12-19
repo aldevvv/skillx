@@ -25,13 +25,15 @@ GOVERNANCE_FILES = (
     POLICY, "AGENTS.md", "CLAUDE.md", "README.md", "CONTRIBUTING.md", "GOVERNANCE.md", "SECURITY.md",
     "CHANGELOG.md", "CODE_OF_CONDUCT.md", "LICENSE", "requirements.txt", ".gitignore",
     "docs/architecture.md", "docs/compatibility.md", "docs/roadmap.md",
-    "docs/development-phases.md", "docs/engineering-standards.md", "docs/versioning.md",
+    "docs/development-phases.md", "docs/engineering-standards.md", "docs/writing-standards.md",
+    "docs/workflow-security.md", "docs/versioning.md",
     "docs/releases.md", "docs/installation.md", "docs/contributing-skills.md",
     "skills/README.md", "routing/contract.md", ".github/workflows/validation.yml",
     ".github/CODEOWNERS", ".github/PULL_REQUEST_TEMPLATE.md", ".github/dependabot.yml",
     ".github/ISSUE_TEMPLATE/bug.yml", ".github/ISSUE_TEMPLATE/config.yml",
     ".github/ISSUE_TEMPLATE/proposal.yml", "scripts/policy.py", "scripts/validate.py",
-    "scripts/skillx.py", "scripts/catalog.py", "tests/test_skillx.py", "tests/test_policy.py",
+    "scripts/skillx.py", "scripts/catalog.py", "scripts/workflow_security.py",
+    "tests/test_skillx.py", "tests/test_policy.py", "tests/test_workflow_security.py",
 )
 MIT_DIGEST = "f82bfdfc4c407e7bf8b734b5da4b6a2451a80b837c644f37a21ae73b06ec07b9"
 NUMBER = r"(?:0|[1-9][0-9]*)"

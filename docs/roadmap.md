@@ -9,7 +9,7 @@ defines dependencies, authorization, and exit evidence.
 | Status | Milestone | Evidence of progress |
 | --- | --- | --- |
 | Completed | Repository bootstrap | The foundation shipped an MIT-licensed installer and routing contract, fixture tests, and a protected `main`. |
-| Current | [Active development phase](development-phases.md#2-foundation-hardening) | Merge a validated governance and versioning baseline with tests that demonstrate rejection of invalid changes. |
+| Current | [Active development phase](development-phases.md#2-foundation-hardening) | The governance baseline is merged. Verify engineering and writing guidance and the repository-wide workflow security gate before phase acceptance. |
 | Planned | Quality and reliability | Verify failure recovery and document the evidence and limits of compatibility claims. |
 | Planned | Distribution and compatibility | Verify installation and upgrades from a clean checkout across the declared support matrix. |
 | Planned | Capability development | Authorize the phase before accepting a small catalog supported by activation and completion evidence. |
