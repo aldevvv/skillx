@@ -15,11 +15,22 @@ authorization and activation workflow. Keep test fixtures in their existing scop
 
 Use [architecture](docs/architecture.md) and the implementation for behavioral
 contracts, [engineering standards](docs/engineering-standards.md) for quality
-and verification, [governance](GOVERNANCE.md) for decisions,
+and verification, [writing standards](docs/writing-standards.md) for
+documentation, [governance](GOVERNANCE.md) for decisions,
 [contributing](CONTRIBUTING.md) for PRs, and [versioning](docs/versioning.md) and
 [release management](docs/releases.md) for delivery. This file guides work on the
 repository. The [routing contract](routing/contract.md) is installed into
 consumer projects.
+
+## Engineering judgment
+
+Choose the simplest design that meets real requirements and remains supportable.
+Consider correctness, security, compatibility, and upgrade paths before adopting
+a shortcut or a new dependency. Check the relevant environment and current
+official sources when a decision depends on them. Explain material trade-offs
+and offer an alternative when warranted, then proceed within the user's informed
+decision and permission boundaries. Use available tools and obtain approval
+before expanding access or changing sensitive configuration.
 
 ## Work and verify
 

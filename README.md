@@ -53,7 +53,8 @@ installed into consumer projects. [AGENTS.md](AGENTS.md) guides work on this
 repository.
 
 See [Contributing](CONTRIBUTING.md) and the [engineering standards](docs/engineering-standards.md)
-for validation and PR expectations, and [versioning](docs/versioning.md) and
+for validation and PR expectations, the [writing standards](docs/writing-standards.md)
+for documentation, and [versioning](docs/versioning.md) and
 [release management](docs/releases.md) for delivery. Review skills and bundled
 scripts before trusting them in an agent. Report sensitive findings through the
 private channel in the [security policy](SECURITY.md).

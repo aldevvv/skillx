@@ -1,7 +1,8 @@
 # Contributing to Skillx
 
 Use English for contributions, including issue reports, documentation, commits,
-and PR descriptions. Follow the [code of conduct](CODE_OF_CONDUCT.md).
+and PR descriptions. Follow the [writing standards](docs/writing-standards.md)
+and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Development
 
