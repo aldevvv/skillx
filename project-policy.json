@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "active_phase": "foundation-hardening",
+  "production_skills": false,
+  "release_eligibility": "none",
+  "release_version": null,
+  "quality_gates": ["repository-validation", "unit-tests"],
+  "transition_authorization": null
+}

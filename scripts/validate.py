@@ -1,5 +1,6 @@
 """Validate Skillx's repository layout, metadata and local documentation links."""
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -8,20 +9,10 @@ from urllib.parse import unquote, urlsplit
 import yaml
 from markdown_it import MarkdownIt
 
-from catalog import Invalid, catalog, read_skill, read_yaml, tree
+from catalog import Invalid, catalog, read_skill, read_yaml
+from policy import checkout_paths, validate as validate_policy
 from skillx import CONTRACT, END, ROOT, START
 
-CORE_FILES = (
-    "AGENTS.md", "README.md", "LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
-    "SECURITY.md", "GOVERNANCE.md", "CHANGELOG.md", ".gitignore", "requirements.txt",
-    ".github/CODEOWNERS", ".github/PULL_REQUEST_TEMPLATE.md",
-    ".github/ISSUE_TEMPLATE/bug.yml", ".github/ISSUE_TEMPLATE/proposal.yml",
-    ".github/ISSUE_TEMPLATE/config.yml", ".github/workflows/validation.yml",
-    ".github/dependabot.yml", "docs/architecture.md", "docs/compatibility.md",
-    "docs/contributing-skills.md", "docs/installation.md", "docs/roadmap.md",
-    "skills/README.md", "routing/contract.md", "scripts/catalog.py",
-    "scripts/skillx.py", "scripts/validate.py", "tests/test_skillx.py",
-)
 MARKDOWN = MarkdownIt("commonmark")
 FIXTURES = ROOT / "tests/fixtures/skills"
 
@@ -80,45 +71,98 @@ def validate_links(files):
                 raise Invalid(f"unknown Markdown heading in {path.relative_to(ROOT)}: {link}")
 
 
-def validate_github(files):
-    for path in files:
+def validate_github(files, root=ROOT):
+    workflows = {}
+    for path in sorted(files):
         if path.suffix in (".yaml", ".yml"):
-            if not isinstance(read_yaml(path.read_text(encoding="utf-8")), dict):
-                raise Invalid(f"expected a YAML mapping: {path.relative_to(ROOT)}")
-    workflow = read_yaml((ROOT / ".github/workflows/validation.yml").read_text(encoding="utf-8"))
-    if set(workflow["on"]) != {"push", "pull_request"} or workflow["permissions"] != {"contents": "read"}:
-        raise Invalid("unexpected validation workflow triggers or privileges")
+            source = path.read_text(encoding="utf-8")
+            data = read_yaml(source)
+            if not isinstance(data, dict):
+                raise Invalid(f"{path.relative_to(root)}: expected a YAML mapping")
+            if path.parent == root / ".github/workflows":
+                events = data.get("on", data.get(True, ()))
+                if "pull_request_target" in events:
+                    raise Invalid(f"{path.relative_to(root)}: use unprivileged pull_request for PR validation")
+                workflows[path.name] = data
+    workflow = workflows["validation.yml"]
+    for filename, data in workflows.items():
+        for key, job in data.get("jobs", {}).items():
+            if job.get("name", key) == "Repository validation" and (filename, key) != ("validation.yml", "validate"):
+                raise Invalid(f".github/workflows/{filename}: reserve 'Repository validation' for the validate job")
+    validate_workflow(workflow)
+    if (root / ".github/CODEOWNERS").read_text(encoding="utf-8").split() != ["*", "@aldevvv"]:
+        raise Invalid(".github/CODEOWNERS: retain the repository maintainer as code owner")
+
+
+def validate_workflow(workflow):
+    location = ".github/workflows/validation.yml"
+    trigger = workflow.get("on")
+    expected = {
+        "push": {"branches": ["main"]},
+        "pull_request": {
+            "branches": ["main"],
+            "types": ["opened", "synchronize", "reopened", "edited", "ready_for_review"],
+        },
+    }
+    if trigger != expected or workflow.get("permissions") != {"contents": "read"}:
+        raise Invalid(f"{location}: run on every main PR without path filters and keep contents read-only")
+    gate = workflow["jobs"].get("validate", {})
+    if gate.get("name") != "Repository validation" or any(
+        key in gate for key in ("if", "needs", "continue-on-error", "permissions", "uses", "strategy")
+    ):
+        raise Invalid(f"{location}: 'Repository validation' must be unconditional and inherit read-only permissions")
+    steps = gate["steps"]
+    required_commands = (
+        "python -m pip install --no-deps -r requirements.txt",
+        "python -m pip check",
+        "python scripts/validate.py",
+        "python -m unittest discover -s tests -v",
+    )
+    commands = [step.get("run") for step in steps]
+    guards = [i for i, step in enumerate(steps) if step.get("id") == "protected-policy"]
+    if len(guards) != 1 or any(command not in commands for command in required_commands):
+        raise Invalid(f"{location}: run the protected policy, dependency checks, validator, and tests in order")
+    positions = [guards[0], *(commands.index(command) for command in required_commands)]
+    if positions != sorted(positions):
+        raise Invalid(f"{location}: run the protected policy, dependency checks, validator, and tests in order")
+    guard = steps[guards[0]]
+    if (guard.get("env", {}).get("BASE_SHA") != "${{ github.event.pull_request.base.sha || github.event.before }}"
+            or 'git show "$BASE_SHA:scripts/policy.py"' not in guard.get("run", "")
+            or 'python -I "$guard" --root "$GITHUB_WORKSPACE" --base "$BASE_SHA"' not in guard.get("run", "")):
+        raise Invalid(f"{location}: execute the protected commit's policy in isolated Python mode")
+    checkout = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+    if len(checkout) != 1 or checkout[0].get("with") != {"fetch-depth": 0, "persist-credentials": False}:
+        raise Invalid(f"{location}: fetch base history without persisting the checkout credential")
     for job in workflow["jobs"].values():
+        if "permissions" in job:
+            raise Invalid(f"{location}: all jobs must inherit the workflow's read-only permissions")
         for step in job["steps"]:
+            if any(key in step for key in ("if", "continue-on-error")):
+                raise Invalid(f"{location}: validation steps must run and fail normally")
             if "uses" in step and not re.fullmatch(r"[^@]+@[a-f0-9]{40}", step["uses"]):
-                raise Invalid("workflow actions must use immutable commit SHAs")
-    if (ROOT / ".github/CODEOWNERS").read_text(encoding="utf-8").split() != ["*", "@aldevvv"]:
-        raise Invalid("expected repository owner in CODEOWNERS")
+                raise Invalid(f"{location}: pin workflow actions to full commit SHAs")
+    if re.search(r"\$\{\{[^}]*\bsecrets\s*[.\[]", str(workflow)):
+        raise Invalid(f"{location}: PR validation must run without repository secrets")
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="compare local changes with a protected base ref, such as origin/main")
+    args = parser.parse_args()
     try:
-        for name in CORE_FILES:
-            path = ROOT / name
-            if path.is_symlink() or not path.is_file() or not path.stat().st_size:
-                raise Invalid(f"missing or empty project file: {name}")
+        validate_policy(ROOT, args.base)
         published = catalog(ROOT / "skills")
         fixtures = catalog(FIXTURES)
         if published.keys() & fixtures.keys():
             raise Invalid("fixture skills must have names separate from published skills")
-        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
-        if not license_text.startswith("MIT License\n\nCopyright (c) 2026 aldevvv\n"):
-            raise Invalid("expected the MIT License and Skillx copyright")
         contract = CONTRACT.read_bytes()
         if (not contract.startswith(b"## Skillx routing\n") or len(contract) > 1500
                 or START in contract or END in contract):
             raise Invalid("expected a concise standalone routing contract")
-        files = [ROOT / name for name in CORE_FILES]
-        for directory in ("docs", ".github", "routing", "skills", "tests/fixtures"):
-            files.extend(path for path in tree(ROOT / directory) if path.is_file())
-        validate_github(set(files))
-        validate_links(set(files))
-    except (OSError, KeyError, ValueError, yaml.YAMLError) as error:
+        files = {ROOT / name for name in checkout_paths(ROOT) if (ROOT / name).is_file()}
+        validate_github(files)
+        validate_links(files)
+    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as error:
         print(f"validation: {error}", file=sys.stderr)
         return 1
     print(f"Repository validation passed ({len(published)} published skills, {len(fixtures)} fixtures).")

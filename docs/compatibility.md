@@ -12,6 +12,14 @@ Installer fixtures exercise filesystem behavior. Runtime checks used Skillx to i
 
 Gemini CLI, Cursor, OpenCode, and other Agent Skills clients are future compatibility targets.
 
+Use this record for agent versions and observed behavior. Skillx release versions
+and the installer state schema have separate meanings under the
+[versioning policy](versioning.md). When changing compatible surfaces, record
+the tested agent version, platform, installation scope, and observed behavior.
+Label fixture tests and static checks separately from native runtime evidence.
+Claude Code 2.1.273 also listed both the repository's `CLAUDE.md` pointer and
+its imported `AGENTS.md` in an isolated `/context` check with zero API time.
+
 ## OpenAI Codex
 
 Codex discovers project skills in `.agents/skills/` from the working directory up to the Git root and user skills in `~/.agents/skills/`. It expects `name` and `description` in the skill's `SKILL.md` frontmatter. Codex can select a skill automatically or accept an explicit mention through `$` or the CLI's `/skills` selector. [Codex skill discovery and invocation](https://learn.chatgpt.com/docs/build-skills)
