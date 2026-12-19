@@ -1,0 +1,17 @@
+name: Bug report
+description: Report an installation, validation, or skill behavior problem.
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Describe what you expected and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and environment
+      description: Include the Skillx commit, agent and version if relevant, OS, Python version, and redacted output.
+    validations:
+      required: true

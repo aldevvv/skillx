@@ -1,0 +1,15 @@
+name: Feature or skill proposal
+description: Propose a new capability or a change to the foundation.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case and intended outcome
+      description: Describe who needs this and the outcome they should be able to verify.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and evidence
+      description: For a skill, describe when it should activate, when it should stay inactive, and how you would test it.

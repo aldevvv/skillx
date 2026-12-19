@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+.netrc
+*.pem
+*.key
+/.skillx.json
+/.skillx.lock/
+/.skillx-stage-*/
