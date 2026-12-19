@@ -14,3 +14,6 @@
   and coding agents.
 - Validate security boundaries across GitHub Actions workflows, with the
   protected base's checker and review records enforced before candidate dependencies.
+- Require explicit maintainer approval before agents merge trust-boundary
+  changes. Derive agent phase guidance from project policy and record
+  Foundation Hardening evidence for maintainer review.

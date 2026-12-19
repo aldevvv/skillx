@@ -2,8 +2,8 @@
 
 [Project policy](../project-policy.json) is the machine-readable source for the
 active phase, its capabilities, release eligibility, and required checks.
-Earlier phases have been accepted. Later phases are planned. Exit requires
-evidence and maintainer acceptance under the [Definition of
+Completed phases have an evidence record. Later phases are planned. Exit requires
+evidence and explicit maintainer acceptance under the [Definition of
 Done](engineering-standards.md#definition-of-done).
 
 ## 1. Repository Bootstrap
@@ -28,6 +28,11 @@ and routing regressions and the empty published catalog. Contributors and coding
 agents must not develop production skills during foundation work without explicit
 maintainer authorization. Catalog changes still require Capability Development
 to be active on protected `main`.
+
+The [Foundation Hardening evidence](foundation-hardening-evidence.md) supports
+maintainer review. Phase acceptance is a separate decision from merging a
+governance PR. Authorization and activation of the next phase follow the
+process below.
 
 ## 3. Quality and Reliability
 

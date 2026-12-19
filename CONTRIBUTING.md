@@ -31,8 +31,10 @@ governed by the [phase lifecycle](docs/development-phases.md).
 Use a dedicated feature branch and a focused PR against protected `main`.
 Write concise Conventional Commits using your configured Git identity. Include
 the checks you ran and update relevant docs when commands, behavior, or
-compatibility changes. The maintainer merges through the required checks using
-GitHub's squash workflow.
+compatibility changes. Use GitHub's squash workflow after the required checks
+pass. For [trust-boundary changes](GOVERNANCE.md#trust-boundary-changes),
+describe the affected boundaries in the PR and leave it open for explicit
+maintainer approval of the reviewed revision.
 
 Explain any new permissions, network calls, filesystem writes, and handling of
 sensitive data. Use sanitized test inputs and logs. Submit vulnerabilities

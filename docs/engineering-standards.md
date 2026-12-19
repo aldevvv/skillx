@@ -87,12 +87,11 @@ The results apply to the patterns, paths, policy fields, and behaviors tested.
 
 The maintainer reviews whether cited evidence is authentic, whether compatibility
 claims match observed behavior, whether a change is appropriately scoped, and
-whether the architecture and security trade-offs are acceptable. PR workflow
-definitions are themselves proposed changes. Treat changes to CI, the guard,
-the policy, and tests as trust-boundary changes and review them before merge.
-The required check name does not independently authenticate the workflow's
-implementation. No automated review here establishes model behavior or absence
-of vulnerabilities.
+whether the architecture and security trade-offs are acceptable. Apply the
+[trust-boundary policy](../GOVERNANCE.md#trust-boundary-changes) when a change
+materially affects those controls. The required check name does not
+independently authenticate the workflow's implementation. No automated review
+here establishes model behavior or absence of vulnerabilities.
 
 ## Definition of Done
 
@@ -105,8 +104,8 @@ of vulnerabilities.
 - Documentation follows the [writing standards](writing-standards.md).
   Compatibility notes and the changelog reflect observable
   changes. Known limitations and intentionally deferred work are recorded.
-- No known critical issue relevant to the change remains unresolved. The
-  maintainer accepts the change through the protected PR workflow where required.
+- No known critical issue relevant to the change remains unresolved.
+  Trust-boundary changes have explicit maintainer approval before merge.
 
 A phase requires its own [exit evidence and
 acceptance](development-phases.md#authorize-and-activate-a-phase) in addition

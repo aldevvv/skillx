@@ -40,6 +40,10 @@ its exact workflow bytes. A revised workflow needs a fresh review. Inspect the
 trigger, identity, runner, credentials, permissions, input provenance, artifacts,
 and all code the workflow invokes during that review.
 
+The workflow exception record governs the specific configuration CI can accept.
+Changes to workflow trust or to the exception mechanism also follow the
+[trust-boundary merge approval procedure](../GOVERNANCE.md#trust-boundary-changes).
+
 ## Enforcement boundary
 
 `Repository validation` checks workflows using code and dependency pins from
